@@ -1,0 +1,824 @@
+.application .reader .page-notices .toast {
+  position: absolute;
+  bottom: 12px;
+  max-width: min(540px, 94%);
+  width: max-content;
+  z-index: 8;
+  pointer-events: none;
+}
+.application .reader .page-notices:has(.scan-tip, .ocr-status, .jump-back) .toast {
+  bottom: 62px;
+}
+.application:has(.reader) .toast .icon {
+  pointer-events: auto;
+  -webkit-app-region: no-drag;
+}
+.dock-host {
+  position: relative;
+  z-index: 4;
+  flex-shrink: 0;
+  min-height: 0;
+}
+.reader.both.overlap-nav .nav-pane {
+  position: absolute;
+  inset: 0 auto 0 0;
+  z-index: 6;
+  box-shadow: var(--soft-shadow);
+}
+.margin.over-book {
+  box-shadow: -12px 0 24px #0b292510;
+}
+.dock-tools.tabs {
+  padding: 0 12px 0 16px;
+  gap: 12px;
+}
+.dock-tools.tabs > button:not(.icon) {
+  font-size: max(11px, calc(13px * var(--dock-scale)));
+}
+.dock-tools.tabs .icon {
+  margin: 0;
+  width: 26px;
+  height: 28px;
+}
+.dock-tools.tabs svg {
+  width: clamp(15px, calc(16px * var(--dock-scale)), 21px);
+  height: clamp(15px, calc(16px * var(--dock-scale)), 21px);
+  margin-right: 4px;
+  vertical-align: -3px;
+}
+.dock-tools.tabs .icon svg {
+  margin: 0;
+}
+.dock-tools .dock-zoom {
+  margin-left: auto;
+  gap: 0;
+  background: var(--card);
+  border-radius: 7px;
+  border: 1px solid var(--line);
+}
+.dock-tools .dock-zoom button:not(.icon) {
+  color: var(--muted);
+  font-size: clamp(11px, calc(11px * var(--dock-scale)), 14px);
+  font-variant-numeric: tabular-nums;
+  min-width: 37px;
+}
+.dock-tools .dock-zoom svg {
+  width: clamp(14px, calc(14px * var(--dock-scale)), 18px);
+  height: clamp(14px, calc(14px * var(--dock-scale)), 18px);
+}
+.dock-tools .dock-zoom button:not(.icon):hover {
+  color: var(--accent);
+}
+.dock-tools.tabs small {
+  margin-left: 4px;
+}
+@container dock (max-width:540px) {
+  .dock-tools.tabs {
+    padding: 0 8px 0 13px;
+    gap: 8px;
+  }
+  .dock-tools.tabs > button:not(.icon) svg {
+    display: none;
+  }
+}
+@container dock (max-width:348px) {
+  .dock-tools.tabs {
+    padding: 0 6px 0 10px;
+    gap: 7px;
+  }
+  .dock-tools.tabs small {
+    display: none;
+  }
+  .dock-tools.tabs .icon {
+    width: 23px;
+  }
+}
+.dock-content {
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+  display: flex;
+}
+.dock-content.stacked {
+  flex-direction: column;
+}
+.dock-content .modal {
+  zoom: calc(1 / var(--dock-scale));
+}
+.dock-chat,
+.dock-notes {
+  zoom: var(--dock-scale);
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  flex: 1;
+}
+.dock-chat {
+  container: agent / size;
+}
+.dock-notes {
+  container: journal / size;
+}
+.dock-chat .chat,
+.dock-notes .notes {
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+}
+.pane-divider,
+.resizer {
+  touch-action: none;
+}
+.pane-divider {
+  position: relative;
+  z-index: 1;
+  flex: 0 0 7px;
+  cursor: col-resize;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(to right, transparent 43%, var(--line) 43% 57%, transparent 57%);
+}
+.stacked .pane-divider {
+  cursor: row-resize;
+  background: linear-gradient(transparent 43%, var(--line) 43% 57%, transparent 57%);
+}
+.pane-divider:after {
+  content: '';
+  position: absolute;
+  width: 3px;
+  height: 28px;
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--muted) 48%, var(--panel));
+}
+.stacked .pane-divider:after {
+  width: 28px;
+  height: 3px;
+}
+.pane-divider:is(:hover, :focus-visible):after {
+  background: var(--accent);
+}
+.dock-chat .chat {
+  zoom: calc(1 / var(--dock-scale));
+  container: agent / size;
+}
+.dock-chat .chat .turns {
+  zoom: var(--dock-scale);
+}
+.dock-content .dock-chat .modal {
+  zoom: 1;
+}
+.dock-chat .compose {
+  width: 100%;
+  max-width: 870px;
+  margin-inline: auto;
+}
+.dock-chat .turns {
+  padding-inline: max(18px, calc((100% - 818px) / 2));
+}
+.dock-chat .chat-title {
+  width: calc(100% - 36px);
+  max-width: 834px;
+  margin-inline: auto;
+}
+.dock-content .mark-list {
+  padding-inline: max(18px, calc((100% - 800px) / 2));
+}
+.dock-content .notes-filter {
+  flex-shrink: 0;
+}
+.dock-content .notes-filter select {
+  min-width: 0;
+  max-width: 42%;
+}
+.dock-content .notes-filter button.row {
+  white-space: nowrap;
+}
+.dock-content .note-actions {
+  flex-wrap: wrap;
+}
+.inline-note {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  gap: 10px;
+  overflow: auto;
+  flex: 1;
+  padding: 16px 18px 18px;
+}
+.inline-note {
+  width: 100%;
+  max-width: 860px;
+  margin-inline: auto;
+}
+.inline-note > * {
+  flex-shrink: 0;
+}
+.inline-note header {
+  display: flex;
+  justify-content: space-between;
+  color: var(--accent);
+}
+.inline-note .excerpt {
+  margin: 0;
+  max-height: 130px;
+}
+.inline-note .palette {
+  margin: 0;
+}
+.inline-note textarea {
+  display: block;
+  resize: none;
+  flex: 1 0 92px;
+  line-height: 1.8;
+  border: 1px solid var(--line);
+  background: var(--card);
+  border-radius: 10px;
+  padding: 11px 14px;
+  width: 100%;
+  font-size: 15px;
+}
+.inline-note textarea:focus {
+  border-color: var(--accent);
+}
+.inline-note .note-tags {
+  font-size: 12px;
+  color: var(--muted);
+}
+.inline-note .actions {
+  margin-top: 4px;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.inline-note .actions button {
+  font-size: 13px;
+  padding: 7px 11px;
+}
+.inline-note .chapter-label {
+  display: block;
+  overflow-wrap: anywhere;
+}
+@container agent (max-width:345px) {
+  .chat .compose {
+    padding-inline: 10px;
+  }
+  .chat .compose-box {
+    padding-inline: 9px;
+  }
+  .chat .scope-line {
+    gap: 4px;
+  }
+  .chat .scope-line select {
+    max-width: 36%;
+  }
+  .chat .engine-line > select {
+    flex-basis: 69px;
+  }
+  .chat .engine-line select {
+    font-size: 11px;
+    padding-inline: 2px;
+  }
+  .chat .model-fields.compact {
+    grid-template-columns: minmax(0, 1fr) 96px;
+  }
+  .chat .turns {
+    padding-inline: 12px;
+  }
+  .chat .chat-title {
+    width: calc(100% - 24px);
+    gap: 2px;
+  }
+  .chat .privacy {
+    font-size: 10px;
+    gap: 3px;
+  }
+}
+@container journal (max-width:355px) {
+  .notes .notes-filter {
+    gap: 4px;
+    padding-inline: 10px;
+  }
+  .notes .mark-list {
+    padding-inline: 12px;
+  }
+  .notes .note-actions {
+    gap: 10px;
+  }
+}
+@container agent (max-height:530px) {
+  .chat .starter {
+    padding-top: 10px;
+  }
+  .chat .opener {
+    display: none;
+  }
+  .chat .chat-title {
+    margin-top: 4px;
+  }
+  .chat .scope-line,
+  .chat .engine-line {
+    margin-bottom: 4px;
+  }
+  .chat .compose {
+    padding-block: 4px;
+  }
+  .chat .compose-box {
+    padding-block: 7px;
+  }
+  .chat .compose textarea {
+    max-height: 50px;
+  }
+  .chat .pins {
+    max-height: 50px;
+    margin-bottom: 2px;
+  }
+  .chat .privacy {
+    margin-top: 4px;
+  }
+  .chat .turns {
+    padding-block: 4px 9px;
+  }
+}
+@container agent (max-height:380px) {
+  .chat .starter h3 {
+    font-size: 16px;
+  }
+  .chat .starter p {
+    font-size: 12px;
+    margin-bottom: 4px;
+  }
+  .chat .starter {
+    padding-block: 5px;
+  }
+  .chat .compose {
+    max-height: calc(100% - 70px);
+    overflow: auto;
+  }
+  .chat .compose textarea {
+    max-height: 36px;
+    line-height: 1.4;
+    font-size: 13px;
+  }
+  .chat .compose-box .row {
+    margin-top: 2px;
+  }
+  .chat .pin {
+    margin-bottom: 1px;
+  }
+  .chat .pins {
+    max-height: 34px;
+  }
+  .chat .engine-line select,
+  .chat .scope-line select {
+    padding-block: 2px;
+  }
+  .chat .privacy {
+    margin-block: 1px 0;
+  }
+  .chat .scope-line,
+  .chat .engine-line {
+    margin-bottom: 2px;
+  }
+}
+@container agent (max-height:265px) {
+  .chat .compose textarea {
+    max-height: 23px;
+  }
+  .chat .compose-box {
+    padding-block: 4px;
+  }
+  .chat .chat-title {
+    margin-top: 1px;
+  }
+  .chat .compose {
+    max-height: calc(100% - 53px);
+  }
+  .chat .compose .privacy span {
+    display: none;
+  }
+  .chat .privacy .open-forms {
+    font-size: 10px;
+  }
+  .chat .privacy {
+    margin: 0;
+  }
+}
+@container journal (max-height:275px) {
+  .notes .notes-filter {
+    padding-top: 4px;
+  }
+  .notes .search {
+    margin-block: 3px;
+    min-height: 25px;
+    height: 27px;
+  }
+  .notes .note-chips {
+    margin-block: 2px;
+    padding-block: 1px;
+  }
+  .notes .mark-list .empty {
+    padding-block: 10px;
+  }
+  .notes .note-item {
+    padding-block: 7px;
+  }
+  .inline-note {
+    padding-block: 5px;
+    gap: 4px;
+  }
+  .inline-note .excerpt {
+    max-height: 58px;
+  }
+}
+.leaf {
+  container: bookpane / inline-size;
+}
+@container bookpane (max-width:480px) {
+  .leaf .paper {
+    padding-inline: 18px;
+  }
+  .leaf .page-footer {
+    padding-inline: 6px;
+    gap: 6px;
+  }
+  .leaf .page-footer .icon {
+    width: 24px;
+  }
+  .leaf .page-footer .finish {
+    white-space: nowrap;
+    font-size: 11px;
+  }
+}
+@container bookpane (max-width:360px) {
+  .leaf .page-footer span {
+    display: none;
+  }
+  .leaf .page-footer input[type='range'] {
+    min-width: 15px;
+  }
+}
+
+.dock-tools .dock-zoom .current-size {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  min-width: 32px;
+}
+.dock-tools .dock-zoom .current-size span {
+  color: var(--accent);
+}
+.dock-tools .dock-zoom .current-size small {
+  font-size: 11px;
+}
+.stacked .chat .compose textarea:placeholder-shown:not(:focus) {
+  max-height: 25px;
+  min-height: 24px;
+  line-height: 1.4;
+}
+
+.dock-tools .dock-zoom .type-toggle {
+  min-width: 32px;
+  height: 27px;
+  font: 600 15px var(--serif);
+  color: var(--ink);
+  border-right: 1px solid var(--line);
+}
+.dock-tools .dock-zoom .type-toggle[aria-expanded='true'] {
+  background: var(--select);
+  color: var(--accent);
+}
+.dock-type.floating {
+  position: absolute;
+  z-index: 12;
+  top: 44px;
+  right: 10px;
+  width: min(312px, calc(100% - 20px));
+  max-height: calc(100% - 56px);
+  overflow: auto;
+  background: var(--card);
+  padding: 12px 17px 16px;
+  color: var(--ink);
+  font-size: 14px;
+  border-radius: 14px;
+}
+.type-dismiss {
+  position: absolute;
+  inset: 0;
+  z-index: 11;
+}
+.dock-type section {
+  border-top: 1px solid var(--line);
+  margin: 8px 0;
+  padding: 12px 0 4px;
+}
+.dock-type b {
+  font-weight: 550;
+}
+.dock-type select {
+  background: var(--tint);
+  padding: 4px 8px;
+  border-radius: 6px;
+  margin-right: auto;
+}
+.dock-type label {
+  display: grid;
+  grid-template-columns: 32px 1fr 49px;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+  color: var(--body);
+  font-size: 13px;
+}
+.dock-type input {
+  min-width: 0;
+  width: 100%;
+  accent-color: var(--accent);
+}
+.dock-type output {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  color: var(--accent);
+}
+.dock-type small {
+  display: block;
+  color: var(--muted);
+}
+.dock-chat .turn :is(.answer, .question, .reply-quote p),
+.dock-notes .mark-body :is(p, blockquote, .answer),
+.dock-notes .inline-note textarea,
+.dock-notes .live-note,
+.dock-notes .journal-preview {
+  font-family: var(--read-face);
+  font-size: var(--read-size);
+  line-height: var(--read-leading);
+}
+.dock-chat .turns .answer :is(h1, h2, h3, h4) {
+  font-size: 1.13em;
+}
+.dock-chat .compose textarea {
+  max-height: 8.25em;
+}
+@container dock (max-width:385px) {
+  .dock-tools.tabs {
+    gap: 9px;
+    padding-inline: 11px 6px;
+  }
+  .dock-tools .dock-zoom .icon {
+    width: 20px;
+  }
+  .dock-tools .dock-zoom .type-toggle {
+    min-width: 26px;
+  }
+  .dock-tools.tabs small {
+    display: none;
+  }
+}
+@container dock (max-width:336px) {
+  .dock-tools.tabs {
+    gap: 7px;
+  }
+  .dock-tools.tabs > button:not(.icon) {
+    font-size: 12px;
+  }
+  .dock-tools .dock-zoom .icon {
+    width: 18px;
+  }
+  .dock-tools.tabs > .icon {
+    width: 22px;
+  }
+}
+
+.chat .engine-line[hidden] {
+  display: none;
+}
+.chat .engine-line {
+  max-width: 575px;
+}
+.chat .model-summary {
+  color: var(--ink);
+  font-weight: 500;
+  max-width: 210px;
+  min-width: 0;
+  gap: 3px;
+  padding: 4px 5px;
+  border-radius: 6px;
+  white-space: nowrap;
+  font-size: 12px;
+}
+.chat .model-summary:hover,
+.chat .model-summary[aria-expanded='true'] {
+  background: var(--select);
+  color: var(--accent);
+}
+.chat .scope-line {
+  flex-wrap: nowrap;
+  gap: 4px;
+}
+.chat .scope-line select {
+  flex-shrink: 0;
+  max-width: 31%;
+  padding-inline: 3px;
+}
+.chat .scope-line .icon {
+  margin-left: 0;
+}
+.chat .scope-line .study-open {
+  margin-left: auto;
+}
+.chat .scope-line .model-summary + .icon {
+  margin-left: auto;
+}
+@container agent (max-width:350px) {
+  .chat .scope-line {
+    gap: 2px;
+  }
+  .chat .model-summary {
+    padding-inline: 2px;
+  }
+  .chat .model-summary svg {
+    display: none;
+  }
+  .chat .scope-line .study-open {
+    padding-inline: 2px;
+  }
+  .chat .scope-line .icon {
+    width: 24px;
+  }
+}
+@container bookpane (max-width:710px) {
+  .leaf .page-footer:has(.pdf-view) {
+    padding: 0 6px;
+    gap: 5px;
+  }
+  .leaf .page-footer .pdf-view .icon {
+    width: 26px;
+    height: 30px;
+  }
+}
+@container bookpane (max-width:450px) {
+  .leaf .page-footer:has(.pdf-view) > span {
+    display: none;
+  }
+  .leaf .page-footer:has(.pdf-view) .icon {
+    width: 22px;
+  }
+  .leaf .page-footer:has(.pdf-view) input {
+    min-width: 10px;
+  }
+}
+@container bookpane (max-width:345px) {
+  .leaf .page-footer:has(.pdf-view) {
+    gap: 3px;
+    padding-inline: 3px;
+  }
+  .leaf .page-footer .pdf-view .icon {
+    width: 21px;
+  }
+}
+
+/* The name is the destination. A narrow dock can omit model details, never the name. */
+.chat .scope-line {
+  gap: 4px;
+  margin-inline: 0;
+}
+.chat .scope-line select {
+  field-sizing: content;
+  min-width: 0;
+  max-width: 110px;
+  min-height: 28px;
+  padding-inline: 4px;
+}
+.chat .scope-line .model-summary[aria-expanded] {
+  flex: 0 1 auto;
+  min-width: 88px;
+  min-height: 28px;
+  padding-inline: 6px;
+  background: var(--tint);
+  color: var(--ink);
+  justify-content: space-between;
+}
+.chat .scope-line .model-summary[aria-expanded='true'],
+.chat .scope-line .model-summary[aria-expanded]:hover {
+  background: var(--select);
+  color: var(--accent);
+}
+.chat .chat-recipient {
+  flex: none;
+  font-weight: 620;
+}
+.chat .chat-model-details {
+  flex: 1;
+  text-align: left;
+  color: var(--muted);
+}
+.chat .privacy.row {
+  font-size: 11px;
+  color: var(--muted);
+}
+.chat .privacy b {
+  color: var(--accent);
+  font-weight: 580;
+}
+@container agent (max-width: 446px) {
+  .chat .scope-line {
+    gap: 2px;
+  }
+  .chat .scope-line .chat-model-details {
+    display: none;
+  }
+  .chat .scope-line .model-summary[aria-expanded] {
+    flex: none;
+    min-width: 88px;
+    padding-inline: 7px;
+  }
+  .chat .model-summary[aria-expanded] svg {
+    display: block;
+    width: 12px;
+  }
+  .chat .scope-line select {
+    max-width: 32%;
+    padding-inline: 2px;
+  }
+}
+@container agent (max-width: 355px) {
+  .chat .scope-line .model-summary[aria-expanded] {
+    min-width: 78px;
+    padding-inline: 5px;
+  }
+  .chat .scope-line select {
+    max-width: 31%;
+  }
+}
+@container agent (max-width: 310px) {
+  .chat .scope-line {
+    flex-wrap: wrap;
+  }
+}
+@container agent (max-height: 540px) {
+  .chat .pins {
+    max-height: 110px;
+    margin-bottom: 5px;
+  }
+  .chat .pin {
+    margin-bottom: 3px;
+  }
+  .chat:has(.pins) .starter {
+    padding: 5px 0;
+  }
+  .chat:has(.pins) .prompts {
+    flex-flow: row wrap;
+    gap: 6px;
+  }
+  .chat:has(.pins) .prompts button {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 7px;
+    padding: 5px 9px;
+    font-size: 13px;
+  }
+  .chat:has(.pins) .prompts button svg {
+    display: none;
+  }
+  .chat:has(.pins) .starter p {
+    margin-block: 4px 10px;
+  }
+}
+@container agent (max-height: 380px) {
+  .chat .compose {
+    position: relative;
+    overflow: auto;
+  }
+  .chat .compose:has(.engine-line:not([hidden])) {
+    overflow: visible;
+  }
+  .chat .engine-line:not([hidden]) {
+    position: absolute;
+    bottom: calc(100% - 3px);
+    left: 10px;
+    right: 10px;
+    padding: 5px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    box-shadow: var(--soft-shadow);
+    border-radius: 9px;
+    z-index: 3;
+  }
+  .chat .pins {
+    max-height: 64px;
+  }
+  .chat .pins-to-desk {
+    float: right;
+    padding-block: 0;
+    font-size: 11px;
+  }
+  .chat .starter p {
+    margin-top: 3px;
+  }
+  .chat .prompts button {
+    padding-block: 6px;
+  }
+}
+@container bookpane (min-width: 500px) {
+  .leaf .paper:has(.prose) {
+    padding-inline: clamp(18px, 2.2cqw, 32px);
+  }
+}

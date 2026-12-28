@@ -1,0 +1,4 @@
+interface:
+  display_name: "Connect to Book App"
+  short_description: "连接页边，提问时跟随当前书、章节、选文和 Agent 版讲解"
+  default_prompt: "用 $connect-to-book-app 连接页边，告诉我现在读到哪里。"

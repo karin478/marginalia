@@ -1,0 +1,144 @@
+.reader-header .desktop-open {
+  gap: 5px;
+  font-size: 12px;
+  font-weight: 550;
+  flex-shrink: 0;
+  white-space: nowrap;
+  color: var(--accent);
+  background: var(--tint);
+  padding: 6px 9px;
+  border-radius: 7px;
+}
+.reader-header .desktop-open:hover {
+  background: var(--select);
+}
+.reader-header .modal {
+  -webkit-app-region: no-drag;
+}
+.desktop-sheet {
+  font-size: 13px;
+}
+.desktop-book {
+  padding-block: 3px 14px;
+  border-bottom: 1px solid var(--line);
+  gap: 8px;
+}
+.desktop-book strong {
+  flex: 1;
+  font-size: 14px;
+}
+.desktop-book svg,
+.desktop-reveal {
+  color: var(--accent);
+}
+.desktop-book span,
+.desktop-location span {
+  color: var(--muted);
+  font-size: 12px;
+}
+.modal label.desktop-location {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--ink);
+  cursor: pointer;
+}
+.desktop-location input {
+  accent-color: var(--accent);
+}
+.desktop-location span,
+.desktop-choices svg {
+  margin-left: auto;
+}
+.desktop-choices {
+  display: grid;
+  gap: 9px;
+  margin: 18px 0 14px;
+}
+.desktop-choices button {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 12px 14px;
+  gap: 10px;
+  font-size: 14px;
+  font-weight: 550;
+}
+.desktop-choices button:hover {
+  background: var(--tint);
+  border-color: var(--accent);
+}
+.desktop-choices svg,
+.desktop-sheet p {
+  color: var(--muted);
+}
+.desktop-choices .agent-mark {
+  width: 24px;
+  height: 24px;
+  font-size: 14px;
+}
+.desktop-sheet p {
+  line-height: 1.65;
+  margin: 6px 0;
+}
+.desktop-sheet [role='alert'] {
+  color: var(--ink);
+  background: var(--hover);
+  padding: 8px 12px;
+  border-radius: 7px;
+}
+.desktop-reveal {
+  margin-top: 15px;
+  gap: 6px;
+  font-size: 13px;
+}
+.desktop-reveal:hover {
+  text-decoration: underline;
+}
+@media (max-width: 965px) {
+  .reader-header.row {
+    gap: 3px;
+  }
+  .reader-header .pdf-tools {
+    gap: 2px;
+  }
+  .reader-header .reader-name {
+    padding: 0 5px;
+  }
+  .reader-header .desktop-open {
+    padding-inline: 6px;
+    gap: 4px;
+  }
+  .desktop-open svg:first-child {
+    display: none;
+  }
+}
+.desktop-follow {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+.desktop-follow p {
+  font-size: 12px;
+}
+.desktop-follow button {
+  width: 100%;
+  padding: 7px 8px;
+  gap: 12px;
+  border-radius: 6px;
+  font-size: 13px;
+}
+.desktop-follow button:hover {
+  background: var(--tint);
+}
+.desktop-follow code {
+  margin-left: auto;
+  font:
+    12px ui-monospace,
+    Menlo,
+    monospace;
+  color: var(--accent);
+}
+.desktop-follow svg {
+  color: var(--accent);
+}

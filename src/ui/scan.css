@@ -1,0 +1,382 @@
+.reader-header .scan-open {
+  flex-shrink: 0;
+  background: var(--tint);
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 550;
+  padding: 6px 10px;
+  gap: 5px;
+  border-radius: 7px;
+}
+.reader-header .scan-open:hover {
+  background: var(--select);
+}
+.scan-open svg,
+.scan-sheet svg,
+.scan-pill svg {
+  width: 16px;
+  height: 16px;
+}
+.modal:has(.scan-sheet) {
+  width: min(528px, 92vw);
+}
+.scan-sheet {
+  font-size: 13px;
+}
+.scan-sheet p,
+.scan-editions span,
+.scan-book span,
+.scan-result .row span {
+  color: var(--muted);
+  font-weight: 400;
+}
+.scan-sheet p {
+  line-height: 1.72;
+  margin-top: 7px;
+}
+.scan-book {
+  padding-block: 10px 15px;
+  border-bottom: 1px solid var(--line);
+  font-size: 14px;
+}
+.scan-book b {
+  flex: 1;
+  min-width: 0;
+}
+.scan-book span {
+  font-size: 12px;
+  white-space: nowrap;
+}
+.scan-switch,
+.scan-editions b {
+  justify-content: space-between;
+}
+.scan-switch {
+  margin: 18px 0 13px;
+}
+.scan-switch.scan-target {
+  margin: 0 0 16px;
+}
+.scan-switch.scan-target button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  min-height: 42px;
+  padding: 5px 9px;
+  white-space: nowrap;
+  line-height: 1.35;
+}
+.scan-switch.scan-target .online-option small {
+  font-size: 11px;
+  font-weight: 500;
+  display: block;
+}
+.scan-target > div {
+  flex-wrap: wrap;
+}
+.scan-target {
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.scan-target strong {
+  white-space: nowrap;
+}
+@media (max-height: 640px) {
+  .scan-sheet .scan-book {
+    padding-block: 0 10px;
+  }
+  .scan-sheet .scan-switch {
+    margin-block: 10px;
+  }
+  .scan-sheet .scan-local {
+    margin-top: 13px;
+  }
+}
+.scan-switch > div {
+  gap: 1px;
+  padding: 3px;
+  background: var(--tint);
+  border-radius: 8px;
+}
+.scan-switch button {
+  transition: none;
+  padding: 4px 11px;
+  border-radius: 6px;
+  color: var(--muted);
+  font-size: 12px;
+}
+.scan-switch button[aria-pressed='true'] {
+  background: var(--solid);
+  color: var(--bright);
+  font-weight: 600;
+  box-shadow: 0 1px 3px #142f271a;
+}
+.scan-editions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.scan-editions button {
+  text-align: left;
+  line-height: 1.65;
+  padding: 12px 14px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+.scan-editions button:hover {
+  border-color: var(--muted);
+}
+.scan-editions button[aria-pressed='true'] {
+  color: var(--accent);
+  background: var(--tint);
+  border: 1px solid var(--accent);
+}
+.scan-editions b {
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 5px;
+}
+.scan-editions span {
+  display: block;
+  font-size: 12px;
+}
+.scan-local,
+.scan-result,
+.scan-batch {
+  margin-top: 20px;
+}
+.scan-local strong,
+.scan-result > .row,
+.scan-result summary {
+  color: var(--accent);
+}
+.scan-result .row span {
+  margin-left: auto;
+}
+.scan-result details {
+  margin-top: 10px;
+}
+.scan-result summary {
+  cursor: pointer;
+}
+.scan-sheet [role='alert'],
+.scan-sheet .scan-warning {
+  color: light-dark(#9b471a, #ffba86);
+}
+.scan-sheet [role='status'] {
+  color: var(--accent);
+}
+.scan-batch progress {
+  display: block;
+  width: 100%;
+  height: 6px;
+  margin: 15px 0 12px;
+  accent-color: var(--accent);
+}
+.scan-pages {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  max-height: 108px;
+  overflow: auto;
+  margin-top: 8px;
+}
+.scan-pages button {
+  background: var(--tint);
+  color: var(--accent);
+  border-radius: 5px;
+  font-size: 12px;
+  padding: 4px 8px;
+}
+.scan-pages button:hover {
+  background: var(--select);
+}
+.application:has(> .scan-pill) {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+}
+.scan-pill {
+  position: relative;
+  grid-row: 2;
+  min-height: 34px;
+  justify-content: center;
+  border-top: 1px solid var(--line);
+  background: var(--panel);
+  color: var(--accent);
+  gap: 5px;
+  z-index: 8;
+}
+.scan-pill button.row {
+  padding: 7px;
+  white-space: nowrap;
+  font-size: 13px;
+}
+.scan-pill button.row:hover {
+  text-decoration: underline;
+}
+.scan-pill span {
+  max-width: 138px;
+  color: var(--ink);
+}
+@media (max-width: 1050px) {
+  .scan-open span {
+    display: none;
+  }
+  .reader-header .scan-open {
+    padding-inline: 7px;
+  }
+}
+
+.import-convert {
+  margin-left: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.reader-header .edition-picker {
+  max-width: 133px;
+  min-width: 76px;
+  color: var(--accent);
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background-color: var(--card);
+  padding: 5px 6px;
+  font-size: 12px;
+  -webkit-app-region: no-drag;
+}
+
+.scan-pill progress {
+  width: clamp(136px, 20vw, 245px);
+  height: 7px;
+  margin-left: 9px;
+}
+:is(.scan-batch, .scan-pill) progress {
+  appearance: none;
+  border: none;
+  border-radius: 8px;
+  background: var(--line);
+  overflow: hidden;
+}
+:is(.scan-batch, .scan-pill) progress::-webkit-progress-bar {
+  background: transparent;
+}
+:is(.scan-batch, .scan-pill) progress::-webkit-progress-value {
+  background: var(--accent);
+  border-radius: 8px;
+  transition: none;
+}
+:is(.scan-batch, .scan-pill) progress:indeterminate {
+  background: linear-gradient(to right, transparent, var(--accent), transparent) no-repeat var(--line);
+  background-size: 55% 100%;
+  background-position: 50% 0;
+  animation: waiting-for-translation 1.5s ease-in-out infinite alternate;
+}
+@keyframes waiting-for-translation {
+  from {
+    background-position: -80% 0;
+  }
+  to {
+    background-position: 180% 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :is(.scan-batch, .scan-pill) progress:indeterminate {
+    animation: none;
+  }
+}
+
+.scan-switch.scan-target button {
+  padding-inline: 10px;
+}
+@media (max-width: 1050px) {
+  .reader-header .edition-picker {
+    width: auto;
+    field-sizing: content;
+    min-width: 74px;
+    max-width: 133px;
+    flex-shrink: 0;
+  }
+}
+@media (max-height: 680px) {
+  .modal:has(.scan-sheet) > div {
+    padding-block: 18px;
+  }
+  .scan-sheet .scan-switch {
+    margin: 8px 0;
+  }
+  .scan-local p,
+  .scan-result p {
+    margin: 4px 0;
+    line-height: 1.55;
+  }
+  .scan-sheet .scan-editions button {
+    padding: 9px 10px;
+  }
+  .scan-sheet .actions {
+    margin-top: 12px;
+  }
+  .scan-sheet .scan-local,
+  .scan-sheet .scan-result {
+    margin-top: 10px;
+  }
+}
+
+.scan-reuse {
+  margin: 2px 0 11px;
+  font-size: 14px;
+}
+.scan-reuse button {
+  color: var(--accent);
+  font-size: 13px;
+}
+
+/* Keep the keyboard and option semantics of a select. Render the list in
+   the same paper palette as the active reader, including in night mode. */
+@supports (appearance: base-select) {
+  .reader-header .edition-picker,
+  .reader-header .edition-picker::picker(select) {
+    appearance: base-select;
+  }
+  .reader-header .edition-picker {
+    align-items: center;
+    gap: 7px;
+    white-space: nowrap;
+    overflow: hidden;
+  }
+  .reader-header .edition-picker::picker-icon {
+    color: var(--accent);
+    font-size: 10px;
+  }
+  .reader-header .edition-picker::picker(select) {
+    min-width: 188px;
+    color: var(--ink);
+    background-color: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    margin-top: 6px;
+    box-shadow: var(--soft-shadow);
+    padding: 6px;
+    font-size: 13px;
+  }
+  .reader-header .edition-picker option {
+    padding: 9px 14px 9px 8px;
+    border-radius: 7px;
+    gap: 8px;
+    font-weight: 500;
+  }
+  .reader-header .edition-picker option:checked {
+    background: var(--select);
+    color: var(--accent);
+  }
+  .reader-header .edition-picker option:hover {
+    background: var(--hover);
+  }
+  .reader-header .edition-picker option:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: -2px;
+  }
+}

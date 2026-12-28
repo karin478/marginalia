@@ -1,0 +1,407 @@
+@charset "UTF-8";
+body {
+  margin: 0 4%;
+  padding: 0;
+  line-height: 1.75;
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+  orphans: 2;
+  widows: 2;
+}
+a {
+  color: inherit;
+  text-decoration: underline;
+}
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.step,
+.legend,
+.eyebrow,
+.part {
+  page-break-after: avoid;
+  break-after: avoid;
+}
+h1,
+h2,
+h3 {
+  line-height: 1.37;
+  margin: 1.15em 0 0.48em;
+  text-align: left;
+}
+h1 {
+  font-size: 1.52em;
+  font-weight: bold;
+}
+h2 {
+  font-size: 1.22em;
+}
+h3 {
+  font-size: 1.04em;
+}
+p {
+  margin: 0.52em 0;
+  text-align: left;
+}
+p.q {
+  margin: 0.46em 0 0.46em 1.42em;
+  text-indent: -1.42em;
+}
+.q b,
+.eyebrow,
+.legend,
+.step {
+  font-weight: bold;
+}
+strong {
+  font-weight: bold;
+}
+.origin,
+.return {
+  font-family: sans-serif;
+  font-size: 0.75em;
+  letter-spacing: 0.04em;
+  line-height: 1.55;
+  padding: 0.7em 0 0.3em;
+  margin: 1.8em 0 0.7em;
+  border-top: 1px solid #899c9b;
+  page-break-after: avoid;
+  break-after: avoid;
+}
+.leaf:first-child .origin {
+  margin-top: 0.35em;
+  border-top: 0;
+}
+.origin + h1,
+.eyebrow + h1 {
+  margin-top: 0.25em;
+}
+.eyebrow,
+.tagline {
+  font-family: sans-serif;
+  letter-spacing: 0.09em;
+  font-size: 0.87em;
+  margin: 1.5em 0 0.32em;
+}
+.front h1,
+.back h1 {
+  font-size: 1.52em;
+  margin: 0.27em 0;
+}
+.tagline {
+  font-size: 0.75em;
+  line-height: 1.55;
+  letter-spacing: 0.03em;
+}
+.subhead {
+  font-size: 1.12em;
+}
+.front .picture,
+.back .picture {
+  margin: 1.25em auto;
+}
+.mute,
+.detail,
+.caption,
+.part,
+.legend,
+.quote {
+  font-size: 0.88em;
+  line-height: 1.63;
+}
+.legend,
+.caption {
+  text-align: center;
+  margin: 0.34em 0 0.68em;
+}
+.center,
+.picture,
+.math.display {
+  text-align: center;
+  text-indent: 0;
+}
+.picture {
+  margin: 1em auto 0.34em;
+  page-break-inside: avoid;
+  break-inside: avoid;
+  page-break-after: avoid;
+}
+.pic {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: auto;
+  object-fit: contain;
+}
+img {
+  border: none;
+  max-width: 100%;
+  vertical-align: middle;
+}
+.icon {
+  height: 1.6em;
+  width: auto;
+  margin-left: 0.5em;
+}
+.math {
+  line-height: 1.23;
+}
+.math.display {
+  display: block;
+  margin: 0.9em 0;
+  text-align: center;
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+.eq {
+  display: inline-block;
+  height: auto;
+  max-width: 100%;
+  background-color: white;
+  vertical-align: middle;
+}
+sup,
+sub {
+  font-size: 72%;
+  line-height: 0;
+}
+.detail,
+.warning,
+.quote {
+  border-left: 0.2em solid #50948d;
+  padding: 0.36em 0 0.38em 0.78em;
+  margin: 0.93em 0;
+}
+.warning {
+  border-left-color: #b7682f;
+  font-weight: bold;
+}
+hr {
+  margin: 0.9em 0;
+  border: none;
+  border-top: 1px solid #b5c7c4;
+}
+.answer hr {
+  margin: 1.2em 0 0.66em 1em;
+  border-top: 1px dashed #9eaeae;
+}
+.step {
+  margin: 0.95em 0 0.36em;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  font-size: 0.86em;
+  line-height: 1.4;
+  margin: 0.54em 0 0.9em;
+}
+tr {
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+th,
+td {
+  text-align: center;
+  border: 1px solid #96a8a9;
+  padding: 0.32em 0.19em;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  height: 1.55em;
+  vertical-align: middle;
+}
+td.left,
+.cols1 td {
+  text-align: left;
+}
+.cols1 td {
+  height: 3em;
+  padding: 0.65em;
+}
+.cols5 {
+  font-size: 0.8em;
+}
+th {
+  border-bottom: 2px solid #728e90;
+}
+.sep td {
+  height: 0.31em;
+  padding: 0;
+}
+td:empty {
+  height: 1.72em;
+}
+.part {
+  font-size: 0.76em;
+  margin: 0.35em 0;
+  padding: 0;
+}
+.tocrow {
+  border-bottom: 1px solid #a9bab7;
+  padding: 0.5em 0;
+  line-height: 1.45;
+}
+.tocrow a {
+  text-decoration: none;
+}
+.folio {
+  float: right;
+  font-variant-numeric: tabular-nums;
+  padding-left: 0.5em;
+}
+code {
+  font-family: monospace;
+  font-size: 0.9em;
+}
+.navigation li {
+  margin: 0.5em 0;
+}
+@media (prefers-color-scheme: light) {
+  h1,
+  h2,
+  .step,
+  .legend,
+  .eyebrow,
+  .tagline,
+  a {
+    color: #075e5c;
+  }
+  .origin,
+  .detail,
+  .caption,
+  .part {
+    color: #415d65;
+  }
+  th {
+    background-color: #eaf4f2;
+    color: #12484d;
+  }
+  .tone1 h1,
+  .tone1 h2 {
+    color: #205a7c;
+  }
+  .tone2 h1,
+  .tone2 h2 {
+    color: #783a71;
+  }
+  .tone3 h1,
+  .tone3 h2 {
+    color: #8e461f;
+  }
+}
+@media (prefers-color-scheme: dark) {
+  .eq {
+    border-radius: 2px;
+  }
+  .pic {
+    background-color: white;
+  }
+}
+/* Continuous reading for prose. Keep each page marker in the reading order. */
+.prose .reading > p:not([class]),
+.prose .opening > p:not([class]) {
+  margin: 0.16em 0;
+  text-indent: 2em;
+  text-align: justify;
+  line-height: 1.8;
+}
+.prose h1 {
+  font-size: 1.53em;
+  letter-spacing: 0.025em;
+  margin: 0.72em 0 0.4em;
+  line-height: 1.44;
+}
+.prose .chapter-start {
+  page-break-before: always;
+  break-before: page;
+  margin-top: 0.5em;
+}
+.prose .tagline {
+  margin: 0.1em 0 1.2em;
+  line-height: 1.5;
+  letter-spacing: 0.03em;
+  page-break-after: avoid;
+  break-after: avoid;
+}
+.prose .subhead {
+  margin: 0.32em 0 0.75em;
+  font-size: 1em;
+  line-height: 1.6;
+}
+.prose .leaf > hr {
+  border: 0;
+  margin: 1em auto;
+  width: 2.4em;
+  color: inherit;
+  height: 0.1em;
+  opacity: 0.6;
+  background-color: currentColor;
+}
+.prose .tocrow {
+  font-size: 0.95em;
+  line-height: 1.53;
+  margin: 0.14em 0;
+  page-break-inside: avoid;
+  break-inside: avoid;
+  padding: 0.5em 0 0.55em;
+}
+.prose .tocrow a {
+  display: block;
+}
+.prose .translation {
+  display: block;
+  font: normal 0.77em/1.45 sans-serif;
+  letter-spacing: 0.016em;
+  margin-top: 0.15em;
+}
+.prose .plate + .plate {
+  page-break-before: always;
+  break-before: page;
+}
+.prose .plate .pic {
+  max-height: 94vh;
+}
+.prose .plate .picture {
+  page-break-after: auto;
+}
+.prose .tocrow .folio {
+  padding-left: 1em;
+  font-size: 0.9em;
+}
+.prose .verse {
+  margin: 0.08em 1.66em;
+  text-indent: 0;
+  line-height: 1.64;
+}
+.prose .gap {
+  height: 0.88em;
+  page-break-after: avoid;
+  break-after: avoid;
+}
+.prose .origin {
+  margin-top: 0.9em;
+}
+.prose .plate .picture {
+  margin: 0.2em auto;
+}
+.prose .front,
+.prose .back,
+.prose .copyright,
+.prose .plate {
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+
+.sidenote {
+  margin: 1em 0.3em;
+  padding: 0.3em 0.85em;
+  border-left: 0.18em solid #739b92;
+  font-size: 0.9em;
+}
+.sidenote p {
+  text-indent: 0;
+  margin: 0;
+}
